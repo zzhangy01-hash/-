@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.zhang.jobmanager.mapper.OubojohouMapper">
+
+    <select id="search"
+            resultType="com.zhang.jobmanager.entity.Oubojohou">
+
+        select *
+        from oubojohou
+
+        <where>
+
+            <if test="type != null and type.equals('kaisha')">
+                and kaisha like concat('%', #{keyword}, '%')
+            </if>
+
+            <if test="type != null and type.equals('shokushu')">
+                and shokushu like concat('%', #{keyword}, '%')
+            </if>
+
+            <if test="type != null and type.equals('ibento')">
+                and ibento = #{keyword}
+            </if>
+
+        </where>
+
+    </select>
+
+</mapper>
